@@ -11,7 +11,7 @@ Read this if you want to:
 
 ## Dataset overview
 
-The MORPHO project ([Zenodo](https://zenodo.org/records/paunikar2025zenodo))
+The MORPHO project ([Zenodo](https://doi.org/10.5281/zenodo.14627730))
 provides guided-wave signal acquisitions from 5 carbon-fibre composite panels
 (FOD3, FOD4, FOD5, FOD6, FOD7) subjected to 4-point bending fatigue until
 failure. Each panel was instrumented with **4 standard ceramic PZTs**
@@ -109,18 +109,27 @@ counts is encoded in `LOAD_CYCLES` in the original ingestion code.
 
 ## What's a GOOD vs BAD signal?
 
-The paper distinguishes 4 visual fault classes (Fig. 2):
+No written labelling criterion was fixed before the labelling of the 1,011
+paper labels. One operator judged each waveform by eye, from experience of
+what a healthy signal looks like, and left the ambiguous signals for the end.
 
-| Class | Visual signature | Likely cause |
-|---|---|---|
-| **GOOD** | Clean wave-packet with expected envelope and arrival times | Healthy sensor and path |
-| **BAD: low-energy** | Flat, near-zero amplitude | Debonded PZT, missed trigger |
-| **BAD: saturated** | Clipped or extreme amplitude | Amplifier saturation, drive overdrive |
-| **BAD: noisy / glitchy** | High-frequency contamination, spikes | Loose connector, EM interference |
-| **BAD: mean-drifting** | Starts low, ramps up, stabilises at non-zero mean | Sensor settling, low-freq drift, DC bias |
+| Label | Typical appearance |
+|---|---|
+| **GOOD** | Continuous wave response with a plausible arrival time |
+| **BAD** | Only isolated bursts, a burst before the expected arrival, a dominant spike, or almost no amplitude |
 
-The synthetic demo data (`scripts/.../synthetic.py`) generates one example of
-each class for newcomers to see them side-by-side.
+These signs are clearest on FOD3, which holds 86 of the 136 BAD labels. On the
+other panels, BAD signals are often continuous but irregular and are harder to
+separate from GOOD ones.
+
+BAD is a judgement of signal quality, not a damage label. The paper shows one
+GOOD and three BAD examples (Fig. 4). The faults it names for them are
+plausible interpretations, not verified causes. Some signals changed by damage
+may have been labelled BAD.
+
+The synthetic demo data (`src/signal_curator/synthetic.py`) has four simulated
+BAD types: low-energy, saturated, noisy and mean-drifting. They are teaching
+examples for the app, not the criterion behind the paper labels.
 
 ## Adapting `MorphoAdapter` to other PZT topologies
 

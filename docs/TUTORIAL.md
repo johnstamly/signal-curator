@@ -35,8 +35,9 @@ The model has not been trained yet, so the queue is a random shuffle of all
 unlabelled signals. **Label ~20 signals as a seed batch.**
 
 - Click **GOOD (valid wave)** for clean wave-packets.
-- Click **BAD (sensor error)** for low-energy / saturated / noisy / drifting
-  signals.
+- Click **BAD (sensor error)** for faulty signals. In the synthetic demo data
+  these are the low-energy, saturated, noisy and drifting signals. For how the
+  paper's real signals were judged, see [MORPHO_NOTES.md](MORPHO_NOTES.md).
 - Click **Skip** if a signal is truly uninterpretable (should be < 5% of
   labels).
 
@@ -124,8 +125,10 @@ The repo ships with the 1,011-signal MORPHO 50 kHz labelled subset:
 signal-curator demo --dataset morpho
 ```
 
-To reproduce Fig. 3 (convergence curve) end-to-end requires the full
-12,504-signal pool, which is hosted on Zenodo:
+The accuracy curves against the labelling budget (Fig. 5 of the paper) come
+from the replay study, see
+[Curation_Paper/README.md](../Curation_Paper/README.md). To label signals from
+the full 12,504-signal pool yourself, download it from Zenodo:
 
 ```bash
 python scripts/download_morpho_full.py

@@ -1,7 +1,7 @@
 """Synthetic 1D-signal generator for the demo dataset.
 
-Generates realistic-looking GOOD + 4 BAD classes mirroring the signal
-gallery in Fig. 2 of the paper:
+Generates GOOD + 4 simulated BAD classes. They are teaching examples for the
+app, not the criterion behind the paper labels (see docs/MORPHO_NOTES.md):
 
   GOOD       : clean wave-packet with the expected envelope
   BAD class A: low-energy (debonded sensor or trigger jitter)
