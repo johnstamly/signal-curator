@@ -54,6 +54,18 @@ def test_morpho_curated_subset_loads():
     assert len(ad.get_signal_keys(50)) == 1011
 
 
+@pytest.mark.parametrize("dataset, n_signals", [("synthetic", 100), ("morpho", 1011)])
+def test_demo_command_finds_signals(monkeypatch, dataset, n_signals):
+    """`signal-curator demo` must pair each bundled file with an adapter that can read it."""
+    from signal_curator import cli, make_adapter
+    launched = []
+    monkeypatch.setattr(cli, "_launch_streamlit", lambda env: launched.append(env) or 0)
+    assert cli.main(["demo", "--dataset", dataset]) == 0
+    env = launched[0]
+    ad = make_adapter(env["SIGNAL_CURATOR_ADAPTER"], env["SIGNAL_CURATOR_DATA"])
+    assert len(ad.get_signal_keys(50)) == n_signals
+
+
 def test_train_short_run():
     """End-to-end: synthetic demo -> short 5-epoch training -> infer."""
     from signal_curator import (

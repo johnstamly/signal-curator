@@ -37,7 +37,7 @@ def cmd_demo(args: argparse.Namespace) -> int:
     elif args.dataset == "morpho":
         data_path = REPO_ROOT / "data" / "morpho_50khz_curated" / "signals.h5"
         db_path = REPO_ROOT / "data" / "morpho_50khz_curated" / "demo_labels.db"
-        adapter = "morpho"
+        adapter = "generic"  # the bundled subset is stored in the flat schema
     else:
         print(f"Unknown demo dataset: {args.dataset}", file=sys.stderr)
         return 2

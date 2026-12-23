@@ -62,9 +62,7 @@ The repo also ships with the **1,011-signal labelled subset** from the paper
 (`data/morpho_50khz_curated/`, ~8 MB), which opens in the labelling app:
 
 ```bash
-signal-curator run --data data/morpho_50khz_curated/signals.h5 \
-                   --db data/morpho_50khz_curated/demo_labels.db \
-                   --adapter generic
+signal-curator demo --dataset morpho
 ```
 
 The **full 12,504-signal MORPHO 50 kHz universe** (~93 MB) is archived at
